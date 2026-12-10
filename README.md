@@ -6,7 +6,7 @@ It works with no setup and no account, using built-in rules. Add an Anthropic AP
 
 ## What the comment looks like
 
-> ## Diffwise
+> ## Diffwise 
 >
 > Renames `login` to `signIn` and adds a `users` column.
 >
