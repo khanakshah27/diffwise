@@ -11,14 +11,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      # flakewarden below decides whether a failure blocks the build.
+      # sunsetter below decides whether a failure blocks the build.
       - run: >-
           node --test
           --test-reporter=spec --test-reporter-destination=stdout
           --test-reporter=junit --test-reporter-destination=report.xml
           tests/*.test.js
         continue-on-error: true
-      - uses: khanakshah27/flakewarden@631ad71093fc91a4614885d2c9447a7061e4fb4e # v0.2.0
+      - uses: khanakshah27/sunsetter@56f5481199f61a999c603677d0f7ed469b9564f3 # v0.3.0
         if: always()
         with:
           reports: report.xml
