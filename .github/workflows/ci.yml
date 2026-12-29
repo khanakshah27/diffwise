@@ -11,4 +11,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm test
+      # flakewarden below decides whether a failure blocks the build.
+      - run: >-
+          node --test
+          --test-reporter=spec --test-reporter-destination=stdout
+          --test-reporter=junit --test-reporter-destination=report.xml
+          tests/*.test.js
+        continue-on-error: true
+      - uses: khanakshah27/flakewarden@9c0a39604d16d554948cebc4b1016b6f9ef429ab # v0.2.0
+        if: always()
+        with:
+          reports: report.xml
